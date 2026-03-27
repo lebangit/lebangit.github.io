@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>我的博客</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on 我的博客</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 27 Mar 2026 17:40:25 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello World</title>
+      <link>http://localhost:1313/posts/hello-world/</link>
+      <pubDate>Fri, 27 Mar 2026 17:40:25 +0800</pubDate>
+      <guid>http://localhost:1313/posts/hello-world/</guid>
+      <description>&lt;h1 id=&#34;哈希入门第一天从零开始认识哈希&#34;&gt;哈希入门第一天：从零开始认识哈希&lt;/h1&gt;
+&lt;p&gt;今天是学习哈希表的第一天，写下这篇博客记录自己的学习过程。&lt;/p&gt;
+&lt;h2 id=&#34;什么是哈希表&#34;&gt;什么是哈希表&lt;/h2&gt;
+&lt;p&gt;在接触哈希表之前，我首先理解了一个问题：为什么需要哈希表？&lt;/p&gt;
+&lt;p&gt;之前学过的数组和链表，各自有明显的优缺点。数组查找快，但插入删除慢；链表插入删除快，但查找慢。那么有没有一种数据结构，能在查找和插入删除之间取得平衡呢？哈希表就是答案。&lt;/p&gt;
+&lt;p&gt;哈希表，也叫散列表，是一种根据键（Key）直接访问数据的数据结构。它的核心思想是：通过一个哈希函数，将键映射到表中的某个位置，从而实现快速访问。&lt;/p&gt;
+&lt;h2 id=&#34;哈希函数&#34;&gt;哈希函数&lt;/h2&gt;
+&lt;p&gt;哈希函数是哈希表的心脏。它的作用是把任意长度的输入，转换成固定长度的输出（通常是整数），这个输出就是数据存储的位置索引。&lt;/p&gt;
+&lt;p&gt;一个理想的哈希函数应该满足：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;计算简单快速&lt;/li&gt;
+&lt;li&gt;输出分布均匀，减少冲突&lt;/li&gt;
+&lt;li&gt;相同的输入总是得到相同的输出&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;哈希冲突&#34;&gt;哈希冲突&lt;/h2&gt;
+&lt;p&gt;实际使用中，哈希函数难免会把不同的键映射到同一个位置，这就产生了“哈希冲突”。解决冲突的常见方法有：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;链地址法&lt;/strong&gt;：每个位置挂一个链表，冲突的元素挂在同一个链表上&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开放地址法&lt;/strong&gt;：冲突后寻找下一个空位存放&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;第一次动手&#34;&gt;第一次动手&lt;/h2&gt;
+&lt;p&gt;今天我尝试用Python简单实现了一个哈希表：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;class&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;HashTable&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;__init__&lt;/span&gt;(self):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;size &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;10&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;table &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; [[] &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; _ &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;size)]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;_hash&lt;/span&gt;(self, key):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; hash(key) &lt;span style=&#34;color:#f92672&#34;&gt;%&lt;/span&gt; self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;size
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;set&lt;/span&gt;(self, key, value):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        index &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;_hash(key)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; i, (k, v) &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; enumerate(self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;table[index]):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; k &lt;span style=&#34;color:#f92672&#34;&gt;==&lt;/span&gt; key:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;table[index][i] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; (key, value)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        self&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;table[index]&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;append((key, value))
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;虽然只是最基础的实现，但运行成功的那一刻，还是很有成就感的。&lt;/p&gt;
+&lt;h2 id=&#34;今日小结&#34;&gt;今日小结&lt;/h2&gt;
+&lt;p&gt;第一天的学习让我理解了哈希表的基本原理：用空间换时间，通过哈希函数实现快速定位。明天打算继续学习哈希表的扩容机制以及不同冲突解决方式的优劣比较。&lt;/p&gt;
+&lt;p&gt;学习数据结构的路还很长，但每一步都值得认真对待。加油！&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
